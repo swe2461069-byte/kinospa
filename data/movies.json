@@ -1,0 +1,182 @@
+[
+  {
+    "movie_code": "01_0001",
+    "genre": {
+      "en": "Historical & Drama",
+      "mn": "Түүхэн ба Драм"
+    },
+    "movie_title": {
+      "en": "Mandukhai the Wise Queen",
+      "mn": "Мандухай цэцэн хатан"
+    },
+    "director": "Б.Балжинням",
+    "release_year": 1988,
+    "ratings": {
+      "IMDb": 8.4,
+      "Rotten Tomatoes (%)": 92,
+      "Duration (min)": 195,
+      "Age Limit": "12+"
+    },
+    "box_office": {
+      "Budget (MNT)": "4,500,000",
+      "Viewers": "1,200,000",
+      "Awards": 5
+    },
+    "production_info": {
+      "Studio": {
+        "en": "Mongolkino Studio",
+        "mn": "Монгол кино үйлдвэр"
+      },
+      "Filming Location": {
+        "en": "Arkhangai, Uvurkhangai",
+        "mn": "Архангай, Өвөрхангай"
+      },
+      "Release Date": "25.11.1988"
+    },
+    "cast_crew": {
+      "Lead Actor": {
+        "en": "N.Suvd",
+        "mn": "Н.Сувд"
+      },
+      "Screenwriter": {
+        "en": "Sh.Natsagdorj",
+        "mn": "Ш.Нацагдорж"
+      }
+    }
+  },
+  {
+    "movie_code": "01_0002",
+    "genre": {
+      "en": "Historical & Drama",
+      "mn": "Түүхэн ба Драм"
+    },
+    "movie_title": {
+      "en": "Tsogt Taij",
+      "mn": "Цогт тайж"
+    },
+    "director": "Ю.Тарич, М.Болд",
+    "release_year": 1945,
+    "ratings": {
+      "IMDb": 8.1,
+      "Rotten Tomatoes (%)": 88,
+      "Duration (min)": 140,
+      "Age Limit": "All"
+    },
+    "box_office": {
+      "Budget (MNT)": "1,800,000",
+      "Viewers": "950,000",
+      "Awards": 3
+    },
+    "production_info": {
+      "Studio": {
+        "en": "Mongolkino Studio",
+        "mn": "Монгол кино үйлдвэр"
+      },
+      "Filming Location": {
+        "en": "Bulgan, Tuv",
+        "mn": "Булган, Төв"
+      },
+      "Release Date": "10.07.1945"
+    },
+    "cast_crew": {
+      "Lead Actor": {
+        "en": "Ts.Tsegmid",
+        "mn": "Ц.Цэгмид"
+      },
+      "Screenwriter": {
+        "en": "B.Rinchen",
+        "mn": "Б.Ринчен"
+      }
+    }
+  },
+  {
+    "movie_code": "02_0001",
+    "genre": {
+      "en": "Comedy & Romance",
+      "mn": "Инээдмийн ба Хайр дурлал"
+    },
+    "movie_title": {
+      "en": "Single Ladies",
+      "mn": "Ганц бие бүсгүйчүүд"
+    },
+    "director": "А.Миеэгомбо",
+    "release_year": 2013,
+    "ratings": {
+      "IMDb": 7.2,
+      "Rotten Tomatoes (%)": 80,
+      "Duration (min)": 110,
+      "Age Limit": "16+"
+    },
+    "box_office": {
+      "Budget (MNT)": "120,000,000",
+      "Viewers": "180,000",
+      "Awards": 2
+    },
+    "production_info": {
+      "Studio": {
+        "en": "U Film",
+        "mn": "Юу Фильм"
+      },
+      "Filming Location": {
+        "en": "Ulaanbaatar",
+        "mn": "Улаанбаатар"
+      },
+      "Release Date": "04.10.2013"
+    },
+    "cast_crew": {
+      "Lead Actor": {
+        "en": "G.Undarmaa",
+        "mn": "Г.Ундармаа"
+      },
+      "Screenwriter": {
+        "en": "A.Miyegombo",
+        "mn": "А.Миеэгомбо"
+      }
+    }
+  },
+  {
+    "movie_code": "03_0001",
+    "genre": {
+      "en": "Action & Crime",
+      "mn": "Тулаант ба Гэмт хэрэг"
+    },
+    "movie_title": {
+      "en": "Mash Nuuts",
+      "mn": "Маш нууц"
+    },
+    "director": "О.Бат-Өлзий",
+    "release_year": 2015,
+    "ratings": {
+      "IMDb": 8.0,
+      "Rotten Tomatoes (%)": 90,
+      "Duration (min)": 125,
+      "Age Limit": "16+"
+    },
+    "box_office": {
+      "Budget (MNT)": "350,000,000",
+      "Viewers": "250,000",
+      "Awards": 4
+    },
+    "production_info": {
+      "Studio": {
+        "en": "Fantastic Production",
+        "mn": "Фантастик продакшн"
+      },
+      "Filming Location": {
+        "en": "Tuv province",
+        "mn": "Төв аймаг"
+      },
+      "Release Date": "18.09.2015"
+    },
+    "cast_crew": {
+      "Lead Actor": {
+        "en": "B.Tamir",
+        "mn": "Б.Тамир"
+      },
+      "Screenwriter": {
+        "en": "B.Tamir",
+        "mn": "Б.Тамир"
+      }
+    }
+  }
+]

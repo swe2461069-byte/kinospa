@@ -1,6 +1,7 @@
-import { renderNavbar } from "./navbar.js";
-import { routes } from "./routes.js";
+import { mountNavbar } from "./navbar.js";
 import { initRouter } from "./router.js";
+import { routes } from "./routes.js";
 
-renderNavbar();
+const navbarRoot = document.getElementById("navbar");
+mountNavbar(navbarRoot);
 initRouter(routes);

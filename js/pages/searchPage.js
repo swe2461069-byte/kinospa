@@ -1,71 +1,54 @@
-import { moviesData } from "../data.js";
+import { getMovies } from "../services/movieService.js";
+import { buildMovieGenres, bindSearchEvents, renderDefaultTables, initMovieData } from "../fn/movieSearchEvents.js";
+import { renderSidebarPageLayout } from "../layouts/sidebarPageLayout.js";
+import { bindSidebar, bindMenuListToggle } from "../fn/sidebarEvents.js";
+import { renderPageLayout } from "../layouts/pageLayout.js";
+import { renderNotification } from "../layouts/notificationLayout.js";
+import { renderSearchMovieName } from "../components/searchMovieNameSidebar.js";
+import { renderSearchSettings } from "../components/searchSettingsSidebar.js";
+import { renderMovieGenreList } from "../components/searchMovieGenreListSidebar.js";
+import { loadImages } from "../services/imageService.js";
+import { renderImageModal, bindImageModalEvents } from "../components/imageModal.js";
+import { t } from "../i18n/i18n.js";
 
-export function renderSearchPage() {
+let imageModalBound = false;
+
+export async function renderSearchPage() {
   const app = document.getElementById("app");
-  app.innerHTML = `
-    <div class="container">
-      <div class="box has-background-dark has-text-light" style="border: 1px solid #363636;">
-        <h2 class="title is-4 has-text-white">Кино хайх ба шүүх</h2>
-        <div class="columns">
-          <div class="column is-8">
-            <input id="movieSearchInput" class="input is-dark" type="text" placeholder="Киноны нэр эсвэл найруулагчаар хайх..." />
+  app.innerHTML = renderPageLayout({
+    content: renderNotification(t("notification.loadingData")),
+  });
+
+  try {
+    const movieData = await getMovies();
+    await loadImages();
+    initMovieData(movieData);
+    const groupedGenres = buildMovieGenres(movieData);
+
+    app.innerHTML =
+      renderSidebarPageLayout({
+        sidebarContent: `${renderSearchMovieName()} ${renderSearchSettings()} ${renderMovieGenreList(groupedGenres)}`,
+        pageId: "search",
+        pageTitle: t("searchPage.title"),
+        mainContent: `
+          <div id="resultTbl">
+            ${renderDefaultTables(movieData)}
           </div>
-          <div class="column is-4">
-            <div class="select is-fullwidth is-dark">
-              <select id="genreFilter">
-                <option value="ALL">Бүх төрөл жанр</option>
-                <option value="Түүхэн">Түүхэн</option>
-                <option value="Драм">Драм</option>
-                <option value="Адал явдалт">Адал явдалт</option>
-              </select>
-            </div>
-          </div>
-        </div>
+        `,
+      }) + renderImageModal();
 
-        <table class="table is-fullwidth is-dark is-striped is-hoverable mt-3">
-          <thead>
-            <tr>
-              <th>Киноны нэр</th>
-              <th>Төрөл</th>
-              <th>Он</th>
-              <th>Найруулагч</th>
-              <th>Үнэлгээ</th>
-              <th>Тасалбар</th>
-            </tr>
-          </thead>
-          <tbody id="movieTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  `;
+    bindSidebar();
+    bindMenuListToggle();
+    bindSearchEvents();
 
-  function updateTable() {
-    const query = document.getElementById("movieSearchInput").value.toLowerCase();
-    const genre = document.getElementById("genreFilter").value;
-
-    const filtered = moviesData.filter((m) => {
-      const matchText = m.title.toLowerCase().includes(query) || m.director.toLowerCase().includes(query);
-      const matchGenre = genre === "ALL" || m.genre.includes(genre);
-      return matchText && matchGenre;
+    if (!imageModalBound) {
+      bindImageModalEvents();
+      imageModalBound = true;
+    }
+  } catch (error) {
+    app.innerHTML = renderPageLayout({
+      content: renderNotification(t("notification.failedToLoadData"), "danger"),
     });
-
-    document.getElementById("movieTableBody").innerHTML = filtered
-      .map(
-        (m) => `
-      <tr>
-        <td class="has-text-weight-bold has-text-success">${m.title}</td>
-        <td>${m.genre}</td>
-        <td>${m.year}</td>
-        <td>${m.director}</td>
-        <td><span class="tag is-warning is-dark">★ ${m.rating}</span></td>
-        <td>${m.ticketPrice.toLocaleString()} ₮</td>
-      </tr>
-    `,
-      )
-      .join("");
+    console.error("Failed to load movie data:", error);
   }
-
-  updateTable();
-  document.getElementById("movieSearchInput").addEventListener("input", updateTable);
-  document.getElementById("genreFilter").addEventListener("change", updateTable);
 }
