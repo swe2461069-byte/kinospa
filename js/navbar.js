@@ -16,6 +16,10 @@ export function renderNavbar() {
           <i class="fas fa-search icon-search"></i>
           <span>${t("nav.search")}</span>
         </a>
+        <a href="#/analytics">
+          <i class="fas fa-chart-bar" style="color:#a855f7;"></i>
+          <span>График ба Статистик</span>
+        </a>
         <a href="#/calculator">
           <i class="fas fa-ticket-alt icon-calc"></i>
           <span>${t("nav.calculator") || "Тасалбар тооцоолуур"}</span>
